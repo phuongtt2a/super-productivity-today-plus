@@ -90,6 +90,30 @@ def order(page,selector):
 with sync_playwright() as p:
     browser=p.chromium.launch(headless=True,args=['--no-sandbox'])
     try:
+        colors=browser.new_page(viewport={'width':320,'height':760})
+        install(colors)
+        colors.locator('[data-color-id="t1"]').click()
+        assert colors.locator('#presets button').count()==12
+        assert colors.evaluate("document.querySelector('#colors').scrollWidth<=document.querySelector('#colors').clientWidth")
+        colors.locator('#presets [data-color="#618bff"]').click()
+        assert colors.locator('.task-group').get_attribute('data-tint')=='#618bff'
+        colors.locator('[data-color-id="c1"]').click()
+        colors.locator('#custom-color').fill('#aa2244')
+        colors.locator('#apply-color').click()
+        assert colors.evaluate("window.__events.every(e=>e.type==='persist')")
+        saved=colors.evaluate("window.__saved")
+        install(colors,saved)
+        assert colors.locator('[data-sort-id="c1"]').get_attribute('data-tint')=='#aa2244'
+        colors.locator('[data-color-id="c1"]').click()
+        colors.locator('#reset-color').click()
+        colors.locator('[data-work="c1"]').click()
+        assert colors.locator('#working-card .item-task').get_attribute('data-tint')=='#618bff'
+        colors.locator('[data-work-clear]').click()
+        colors.locator('[data-color-id="t1"]').click()
+        colors.locator('#reset-color').click()
+        assert colors.locator('[data-tint]').count()==0
+        colors.close()
+        print('Task colors, inheritance, persistence and reset: PASS')
         page=browser.new_page(viewport={'width':1200,'height':820})
         install(page)
         assert order(page,'#tasks [data-sort-kind="task"]')==['t1','t2','t3']
