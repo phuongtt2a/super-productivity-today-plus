@@ -93,11 +93,16 @@ with sync_playwright() as p:
         colors=browser.new_page(viewport={'width':320,'height':760})
         install(colors)
         colors.locator('[data-color-id="t1"]').click()
-        assert colors.locator('#presets button').count()==12
+        assert colors.locator('#presets [data-color]').count()==12
         assert colors.evaluate("document.querySelector('#colors').scrollWidth<=document.querySelector('#colors').clientWidth")
         colors.locator('#presets [data-color="#618bff"]').click()
         assert colors.locator('.task-group').get_attribute('data-tint')=='#618bff'
         colors.locator('[data-color-id="c1"]').click()
+        colors.locator('#custom-color').fill('invalid')
+        assert colors.locator('#apply-color').is_disabled()
+        colors.locator('#custom-color').fill('#ff0000')
+        colors.locator('[data-color-hue]').fill('120')
+        assert colors.locator('#custom-color').input_value()=='#00ff00'
         colors.locator('#custom-color').fill('#aa2244')
         colors.locator('#apply-color').click()
         assert colors.evaluate("window.__events.every(e=>e.type==='persist')")
