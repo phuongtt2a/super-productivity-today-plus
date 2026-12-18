@@ -43,6 +43,7 @@ Super Productivity organizes tasks and habits in different views. Today+ brings 
 
 ## Features
 
+- **Task colors** — Select the palette on a task for 12 presets or use the hex field or Hue, Saturation and Lightness sliders, then press **Apply color**. Today+ blends it with your theme. The first multicolor swatch restores the default. Subtasks inherit the parent color unless you choose their own. Choose the multicolor swatch to inherit again. Colors follow the task ID across days and into Working Now, and use Today+ synced preferences when available.
 - **Arrange your day:** Open **Arrange** in Tasks or Habits. Drag by the grip or use the keyboard/touch-friendly **Move to top / Move up / Move down** controls. Top-level tasks move as a group; subtasks are arranged within their parent. This changes only Today+'s display, not project order.
 - **Saved routines:** Task order is saved per logical day; habit order remains your preferred recurring daily routine. Today+ saves the preferences using Super Productivity's synced plugin storage, where supported.
 - **Working Now:** Tap the target icon on one task or habit to bring it into **Working Now**, without copying, completing, or automatically tracking it. Pick another task or habit to replace it; **Remove** returns it to the normal list. Habits retain their native Complete/Increase/Log time controls, even after meeting their daily goal.
